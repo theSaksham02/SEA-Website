@@ -118,8 +118,15 @@ export const SESSIONS = [
         ],
     },
     { n: 6, slug: 'legal-ip', date: '2026-11-23', dateLabel: 'Mon 23 Nov', title: 'Legal, IP & Data Compliance', badge: 'Final session',
-        time: 'TBA', location: 'TBA',
-        summary: 'Protect what you build. The final session of Cohort 3 covers intellectual property, the legal basics of starting up, and handling user data responsibly.',
+        time: '9:30 – 11:00 am', location: 'Auditorium, UoB Dubai',
+        speakers: [
+            { name: 'Sanaz Javadi Farahzadi', role: 'IP Attaché for the Middle East, North Africa & Pakistan, UK Intellectual Property Office' },
+        ],
+        partners: [
+            // Shown as text until the IPO supplies its logo; then add logo: '/partners/uk-ipo.svg'.
+            { name: 'UK Intellectual Property Office' },
+        ],
+        summary: 'The final session of Cohort 3, led by Sanaz Javadi Farahzadi, the UK Intellectual Property Office’s IP Attaché for the Middle East, North Africa and Pakistan, based at the British Embassy in Dubai. Founders learned how to protect what they build: intellectual property, the legal basics of starting up, and handling user data responsibly.',
         takeaways: ['Protecting your IP as a student founder', 'Legal basics before you incorporate', 'Data protection and user privacy'] },
 ];
 

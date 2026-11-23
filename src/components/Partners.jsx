@@ -4,7 +4,8 @@ import { COHORT, SESSIONS } from './blabs/blabsData';
 
 // Row 1: sponsors, investors and accelerators. Row 2: this year's B-Labs partners,
 // the organisations behind each session's speakers. `mono` marks white-only logos,
-// drawn in black so they show on the light background.
+// drawn in black so they show on the light background. A partner without a logo
+// shows its name as a text wordmark.
 const SPONSORS = [
     { name: "Access Bridge Ventures", type: "VC Partner", logo: "/partners/Access Bridge Ventures.png" },
     { name: "Plug and Play ME", type: "Accelerator", logo: "/partners/Plug play middle east.png" },
@@ -23,6 +24,8 @@ const BLABS_PARTNERS = [
     { name: "Asteria Space", type: "B-Labs · Session 5", logo: "/partners/asteria-space.png", mono: true },
     { name: "MirZyme", type: "B-Labs · Session 5", logo: "/partners/mirzyme.png", mono: true },
     { name: "British Asian Trust", type: "B-Labs · Session 5", logo: "/partners/british-asian-trust.svg", mono: true },
+    // No logo yet: the IPO releases it on request. Add logo: "/partners/uk-ipo.svg" once supplied.
+    { name: "UK Intellectual Property Office", type: "B-Labs · Session 6" },
 ];
 
 const PARTNER_COUNT = SPONSORS.length + BLABS_PARTNERS.length;
@@ -196,6 +199,12 @@ const Partners = () => {
                 .sea-partners__logo img.is-mono { mix-blend-mode: normal; filter: brightness(0) opacity(0.55); }
                 .sea-partners__item:hover .sea-partners__logo img { filter: grayscale(0%) opacity(1); transform: scale(1.08); }
                 .sea-partners__item:hover .sea-partners__logo img.is-mono { filter: brightness(0) opacity(0.95); }
+                .sea-partners__wordmark {
+                    font-size: 15px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em;
+                    text-align: center; color: #777;
+                    transition: color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+                .sea-partners__item:hover .sea-partners__wordmark { color: #111; transform: scale(1.05); }
                 .sea-partners__type {
                     font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
                     color: #999; white-space: nowrap; transition: color 0.3s ease;
@@ -212,6 +221,7 @@ const Partners = () => {
                     .sea-partners__lead { margin: 32px 20px 4px; }
                     .sea-partners__item { width: 160px; padding: 14px 18px; }
                     .sea-partners__logo { height: 44px; }
+                    .sea-partners__wordmark { font-size: 12.5px; }
                 }
                 @media (prefers-reduced-motion: reduce) {
                     .sea-partners__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
@@ -244,13 +254,17 @@ const LogoRow = ({ partners, label, reverse = false }) => {
                     aria-hidden={copy === 1 || i >= partners.length ? 'true' : undefined}
                 >
                     <div className="sea-partners__logo">
-                        <img
-                            src={partner.logo}
-                            alt={copy === 1 || i >= partners.length ? '' : partner.name}
-                            className={partner.mono ? 'is-mono' : undefined}
-                            loading="lazy"
-                            decoding="async"
-                        />
+                        {partner.logo ? (
+                            <img
+                                src={partner.logo}
+                                alt={copy === 1 || i >= partners.length ? '' : partner.name}
+                                className={partner.mono ? 'is-mono' : undefined}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        ) : (
+                            <span className="sea-partners__wordmark">{partner.name}</span>
+                        )}
                     </div>
                     <span className="sea-partners__type">{partner.type}</span>
                 </div>
