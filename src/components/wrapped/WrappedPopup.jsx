@@ -29,6 +29,16 @@ const shouldOpen = () => {
     }
 };
 
+// Start fetching the photos while the loading screen is up, so no frame is empty when the card opens.
+const photoUrl = (name) => `/wrapped/photos/${name}.webp`;
+if (shouldOpen()) {
+    PHOTOS.forEach(photo => {
+        const img = new Image();
+        img.fetchPriority = 'high';
+        img.src = photoUrl(photo.name);
+    });
+}
+
 const markSeen = () => {
     try {
         sessionStorage.setItem(SEEN_KEY, '1');
@@ -168,7 +178,7 @@ const WrappedPopup = () => {
                         <div className="wrapped-pop__photos" aria-hidden="true">
                             {PHOTOS.map(photo => (
                                 <figure key={photo.name}>
-                                    <img src={`/wrapped/photos/${photo.name}.webp`} alt="" />
+                                    <img src={photoUrl(photo.name)} alt="" />
                                     <figcaption>{photo.caption}</figcaption>
                                 </figure>
                             ))}
