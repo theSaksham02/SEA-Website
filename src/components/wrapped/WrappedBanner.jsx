@@ -1,10 +1,25 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createConfetti } from '../../lib/confetti';
 import './WrappedBanner.css';
 
 const URL = 'https://seauobd.me/wrapped/';
 
 const WrappedBanner = () => {
   const [copied, setCopied] = useState(false);
+  const canvasRef = useRef(null);
+
+  // One confetti burst the first time the banner is properly in view.
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const confetti = createConfetti(canvas);
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      confetti.burst({ x: 0.72, y: 0.55, count: 90, power: 13 });
+    }, { threshold: 0.55 });
+    observer.observe(canvas);
+    return () => { observer.disconnect(); confetti.destroy(); };
+  }, []);
 
   const share = async () => {
     try {
@@ -39,6 +54,7 @@ const WrappedBanner = () => {
       <div className="wrapped-banner__marquee" aria-hidden="true">
         <span>{'OTHERS LIKE TO DREAM · WE LIKE TO BUILD · '.repeat(8)}</span>
       </div>
+      <canvas className="wrapped-banner__confetti" ref={canvasRef} aria-hidden="true" />
     </section>
   );
 };

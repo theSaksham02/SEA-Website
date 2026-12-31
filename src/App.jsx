@@ -10,6 +10,7 @@ import Navbar from './components/Navbar';
 import SeaHacksSignup from './components/SeaHacksSignup';
 import SwissHero from './components/SwissHero';
 import WrappedBanner from './components/wrapped/WrappedBanner';
+import WrappedPopup from './components/wrapped/WrappedPopup';
 import WhatIsSea from './components/WhatIsSea';
 import ProcessAbout from './components/ProcessAbout';
 import FoundersNote from './components/FoundersNote';
@@ -115,6 +116,9 @@ function App() {
       {isLoading && (
         <LoadingScreen onComplete={() => setIsLoading(false)} />
       )}
+
+      {/* First thing visitors see on the home page, once per visit */}
+      {!isLoading && <WrappedPopup />}
 
       {/* Old opening popup disabled; new SEA HACKS signup popup */}
       {!isLoading && <SeaHacksSignup ready />}

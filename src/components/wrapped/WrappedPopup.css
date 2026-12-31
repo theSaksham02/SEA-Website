@@ -1,0 +1,144 @@
+/* SEA Wrapped opening card. The WrappedBebas font face is declared in WrappedBanner.css.
+   Sequence: parcel drops in (0s), shakes (.6s), ribbon and bow go (1s), paper tears (1.15s). */
+.wrapped-pop { --ink: #14100f; --cream: #f2e6d1; --red: #c1161d; --hot: #e0242b; --out: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.56, .64, 1);
+  position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 16px; border: 0; background: none; color: var(--cream); overflow: hidden; }
+.wrapped-pop:focus { outline: none; }
+.wrapped-pop[open] { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; }
+.wrapped-pop::backdrop { background: rgba(10, 7, 6, .82); animation: wp-fade .3s ease both; }
+.wrapped-pop__confetti { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; z-index: 5; }
+
+.wrapped-pop__parcel { position: relative; width: min(900px, 100%); animation: wp-drop .6s var(--spring) both, wp-shake .42s .62s ease-in-out; }
+.wrapped-pop__card { position: relative; max-height: calc(100dvh - 32px); overflow: hidden auto; background: var(--red); border-radius: 20px; box-shadow: 0 40px 100px rgba(0, 0, 0, .6); }
+.wrapped-pop__rays { position: absolute; width: 1600px; max-width: none; aspect-ratio: 1; left: 74%; top: 44%; translate: -50% -50%; border-radius: 50%; background: repeating-conic-gradient(rgba(242, 230, 209, .07) 0 9deg, transparent 9deg 18deg); animation: wp-spin 70s linear infinite; }
+.wrapped-pop__body { position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 24px; align-items: center; padding: 48px 44px 40px; overflow: hidden; }
+
+/* Text */
+.wrapped-pop__text { position: relative; }
+.wrapped-pop__kicker { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+.wrapped-pop__kicker i { width: 9px; height: 9px; border-radius: 50%; background: var(--cream); animation: wp-ping 1.6s ease-out infinite; }
+.wrapped-pop h2 { font-family: 'WrappedBebas', sans-serif; font-weight: 400; font-size: clamp(64px, 10.5vw, 118px); line-height: .84; letter-spacing: 0; margin: 14px 0 16px; color: var(--cream); }
+.wrapped-pop h2 span { display: inline-block; overflow: hidden; vertical-align: top; padding-top: .06em; }
+.wrapped-pop h2 b { display: inline-block; font-weight: 400; transform: translateY(110%) rotate(6deg); }
+.wrapped-pop h2 .is-year { color: var(--ink); }
+.wrapped-pop__copy { font-size: 16px; line-height: 1.5; max-width: 36ch; }
+.wrapped-pop__stats { list-style: none; margin: 20px 0 24px; padding: 0; display: flex; gap: 26px; }
+.wrapped-pop__stats strong { display: block; font-family: 'WrappedBebas', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; font-variant-numeric: tabular-nums; }
+.wrapped-pop__stats small { font-size: 12px; font-weight: 600; }
+.wrapped-pop__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrapped-pop__actions { display: flex; align-items: center; gap: 8px; }
+.wrapped-pop__actions a { position: relative; overflow: hidden; display: inline-flex; gap: 12px; padding: 17px 30px; border-radius: 999px; background: var(--cream); color: var(--ink); font-size: 16px; font-weight: 800; transition: transform .2s var(--out); }
+.wrapped-pop__actions a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, .85) 50%, transparent 65%); transform: translateX(-110%); animation: wp-shine 3.4s 2.6s ease-in-out infinite; }
+.wrapped-pop__actions a span { transition: transform .2s var(--out); }
+.wrapped-pop__actions a:hover { transform: scale(1.04); }
+.wrapped-pop__actions a:hover span { transform: translateX(5px); }
+.wrapped-pop__actions button { padding: 16px 18px; border: 0; background: none; color: var(--cream); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.wrapped-pop__actions button:hover { text-decoration: underline; text-underline-offset: 4px; }
+.wrapped-pop__close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(20, 16, 15, .55); color: var(--cream); font-size: 24px; line-height: 1; cursor: pointer; transition: transform .25s var(--out), background .2s; }
+.wrapped-pop__close:hover { background: var(--ink); transform: rotate(90deg); }
+.wrapped-pop :is(a, button):focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* Photos */
+.wrapped-pop__photos { position: relative; height: 392px; }
+.wrapped-pop__photos figure { position: absolute; margin: 0; width: 51%; padding: 9px 9px 0; background: var(--cream); color: var(--ink); box-shadow: 0 16px 34px rgba(0, 0, 0, .38); rotate: var(--r); opacity: 0; }
+.wrapped-pop__photos img { display: block; width: 100%; aspect-ratio: 1 / .86; object-fit: cover; }
+.wrapped-pop__photos figcaption { font-family: 'WrappedBebas', sans-serif; font-size: 20px; line-height: 1; padding: 8px 0 7px; text-align: center; }
+.wrapped-pop__photos figure:nth-child(1) { --r: -8deg; --i: 0; left: 0; top: 4px; }
+.wrapped-pop__photos figure:nth-child(2) { --r: 7deg; --i: 1; right: 0; top: 34px; }
+.wrapped-pop__photos figure:nth-child(3) { --r: -3deg; --i: 2; left: 7%; bottom: -8px; }
+.wrapped-pop__spark { position: absolute; width: 30px; fill: #fff7e8; animation: wp-twinkle 2.2s ease-in-out infinite; }
+.wrapped-pop__spark.is-a { right: 10%; top: 0; }
+.wrapped-pop__spark.is-b { width: 20px; left: -4%; top: 56%; animation-delay: .7s; }
+.wrapped-pop__spark.is-c { width: 24px; right: 4%; bottom: 4%; animation-delay: 1.3s; }
+
+/* Moving tape */
+.wrapped-pop__tape { position: relative; background: var(--ink); overflow: hidden; white-space: nowrap; padding: 10px 0 8px; font-family: 'WrappedBebas', sans-serif; font-size: 20px; line-height: 1; }
+.wrapped-pop__tape span { display: inline-block; max-width: none; animation: wp-tape 38s linear infinite; }
+
+/* Wrapping paper: two torn halves over the card */
+.wrapped-pop__paper { position: absolute; inset: 0; z-index: 2; border-radius: 20px; pointer-events: none;
+  background: linear-gradient(var(--cream), var(--cream)) 0 50% / 100% 44px no-repeat, repeating-linear-gradient(135deg, #7d1015 0 22px, #a3141a 22px 44px); }
+.wrapped-pop__paper.is-left { clip-path: polygon(0 0, 50% 0, 48.6% 8%, 51% 17%, 48.8% 27%, 51.2% 36%, 49% 46%, 51% 56%, 48.6% 66%, 51.2% 76%, 49% 87%, 50.6% 100%, 0 100%); animation: wp-tear-left .85s 1.12s var(--out) both; }
+.wrapped-pop__paper.is-right { clip-path: polygon(100% 0, 50% 0, 48.6% 8%, 51% 17%, 48.8% 27%, 51.2% 36%, 49% 46%, 51% 56%, 48.6% 66%, 51.2% 76%, 49% 87%, 50.6% 100%, 100% 100%); animation: wp-tear-right .85s 1.12s var(--out) both; }
+.wrapped-pop__ribbon { position: absolute; z-index: 3; top: 0; bottom: 0; left: 50%; width: 44px; margin-left: -22px; background: var(--cream); box-shadow: 0 0 14px rgba(0, 0, 0, .25); transform-origin: top; pointer-events: none; animation: wp-ribbon .26s .98s ease-in both; }
+.wrapped-pop__bow { position: absolute; z-index: 4; left: 50%; top: 50%; width: 190px; margin: -66px 0 0 -95px; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .35)); animation: wp-bow .4s .9s ease-in both; }
+
+/* Reveal, once the paper is off */
+.wrapped-pop :is(.wrapped-pop__kicker, .wrapped-pop__copy, .wrapped-pop__stats li, .wrapped-pop__actions) { opacity: 0; }
+.is-open .wrapped-pop__kicker { animation: wp-rise .5s .1s var(--out) forwards; }
+.is-open h2 b { animation: wp-word .7s var(--out) forwards; }
+.is-open h2 span:nth-child(1) b { animation-delay: .15s; }
+.is-open h2 span:nth-child(2) b { animation-delay: .25s; }
+.is-open h2 span:nth-child(3) b { animation-delay: .38s; }
+.is-open .wrapped-pop__copy { animation: wp-rise .5s .5s var(--out) forwards; }
+.is-open .wrapped-pop__stats li { animation: wp-rise .5s .6s var(--out) forwards; }
+.is-open .wrapped-pop__stats li:nth-child(2) { animation-delay: .7s; }
+.is-open .wrapped-pop__stats li:nth-child(3) { animation-delay: .8s; }
+.is-open .wrapped-pop__actions { animation: wp-rise .5s .75s var(--out) forwards; }
+.is-open .wrapped-pop__photos figure { animation: wp-photo .75s calc(.2s + var(--i) * .13s) var(--spring) forwards, wp-float 5s calc(1.2s + var(--i) * .5s) ease-in-out infinite; }
+
+.wrapped-pop.is-closing { animation: wp-out .26s ease-in forwards; }
+.wrapped-pop.is-closing::backdrop { opacity: 0; transition: opacity .26s; animation: none; }
+
+@keyframes wp-fade { from { opacity: 0; } }
+@keyframes wp-out { to { opacity: 0; transform: translateY(18px) scale(.97); } }
+@keyframes wp-drop { from { opacity: 0; transform: translateY(-70px) scale(.82) rotate(-5deg); } }
+@keyframes wp-shake { 20% { transform: rotate(-2.2deg); } 40% { transform: rotate(2.2deg); } 60% { transform: rotate(-1.8deg); } 80% { transform: rotate(1.4deg) scale(1.02); } }
+@keyframes wp-ribbon { to { transform: scaleY(0); } }
+@keyframes wp-bow { 35% { transform: scale(1.18); opacity: 1; } to { transform: translateY(-140px) scale(.4) rotate(25deg); opacity: 0; } }
+@keyframes wp-tear-left { to { transform: translate(-75%, 12%) rotate(-24deg); opacity: 0; visibility: hidden; } }
+@keyframes wp-tear-right { to { transform: translate(75%, 12%) rotate(24deg); opacity: 0; visibility: hidden; } }
+@keyframes wp-rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes wp-word { to { transform: none; } }
+@keyframes wp-photo { from { opacity: 0; transform: translateY(90px) scale(.5) rotate(-20deg); } to { opacity: 1; transform: none; } }
+@keyframes wp-float { 50% { translate: 0 -9px; } }
+@keyframes wp-twinkle { 0%, 100% { opacity: .25; transform: scale(.6) rotate(0); } 50% { opacity: 1; transform: scale(1.1) rotate(45deg); } }
+@keyframes wp-ping { from { box-shadow: 0 0 0 0 rgba(242, 230, 209, .65); } to { box-shadow: 0 0 0 11px rgba(242, 230, 209, 0); } }
+@keyframes wp-shine { 0%, 60% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
+@keyframes wp-spin { to { rotate: 360deg; } }
+@keyframes wp-tape { to { transform: translateX(-50%); } }
+
+@media (max-width: 767px) {
+  .wrapped-pop__parcel { max-width: 420px; }
+  .wrapped-pop__body { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 22px 22px 20px; }
+  .wrapped-pop__photos { order: -1; height: min(30dvh, 230px); margin: 0 26px 0 4px; }
+  .wrapped-pop__photos figure { width: auto; padding: 6px 6px 18px; }
+  .wrapped-pop__photos img { width: auto; height: calc(min(30dvh, 230px) * .52); }
+  .wrapped-pop__photos figcaption { display: none; }
+  .wrapped-pop__photos figure:nth-child(2) { top: 14%; }
+  .wrapped-pop__photos figure:nth-child(3) { left: 22%; bottom: 0; }
+  .wrapped-pop__rays { left: 50%; top: 22%; }
+  .wrapped-pop h2 { font-size: clamp(50px, 17vw, 84px); margin: 8px 0 10px; }
+  .wrapped-pop__copy { font-size: 15px; line-height: 1.4; }
+  .wrapped-pop__stats { margin: 12px 0 16px; gap: 0; justify-content: space-between; }
+  .wrapped-pop__stats strong { font-size: 32px; }
+  .wrapped-pop__stats small { font-size: 11px; }
+  .wrapped-pop__actions a { flex: 1; justify-content: center; padding: 15px 20px; }
+  .wrapped-pop__actions button { padding: 14px 10px; }
+  .wrapped-pop__tape { font-size: 16px; padding: 8px 0 6px; }
+  .wrapped-pop__bow { width: 150px; margin: -52px 0 0 -75px; }
+}
+
+/* Small phones, and phones held sideways: keep the button on screen without scrolling */
+@media (max-width: 767px) and (max-height: 700px) {
+  .wrapped-pop__body { padding: 16px 20px 14px; gap: 8px; }
+  .wrapped-pop__copy { font-size: 14px; }
+}
+@media (min-width: 560px) and (max-height: 560px) {
+  .wrapped-pop__parcel { max-width: 760px; }
+  .wrapped-pop__body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; padding: 20px 28px 16px; }
+  .wrapped-pop__photos { order: 0; height: min(60dvh, 250px); margin: 0 30px 0 0; }
+  .wrapped-pop__photos figure { width: auto; padding: 6px 6px 16px; }
+  .wrapped-pop__photos img { width: auto; height: min(28dvh, 120px); }
+  .wrapped-pop__photos figcaption, .wrapped-pop__stats { display: none; }
+  .wrapped-pop h2 { font-size: clamp(48px, 17dvh, 76px); margin: 8px 0 10px; }
+  .wrapped-pop__copy { font-size: 14px; margin-bottom: 14px; }
+  .wrapped-pop__actions a { flex: none; padding: 13px 24px; }
+  .wrapped-pop__tape { font-size: 15px; padding: 7px 0 5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-pop, .wrapped-pop *, .wrapped-pop::backdrop { animation: none !important; transition: none !important; }
+  .wrapped-pop :is(.wrapped-pop__kicker, .wrapped-pop__copy, .wrapped-pop__stats li, .wrapped-pop__actions, figure) { opacity: 1; }
+  .wrapped-pop h2 b { transform: none; }
+  .wrapped-pop :is(.wrapped-pop__paper, .wrapped-pop__ribbon, .wrapped-pop__bow, .wrapped-pop__confetti) { display: none; }
+}
