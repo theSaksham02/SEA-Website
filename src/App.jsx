@@ -9,6 +9,7 @@ import Navbar from './components/Navbar';
 // import OpeningNotification from './components/OpeningNotification';
 import SeaHacksSignup from './components/SeaHacksSignup';
 import SwissHero from './components/SwissHero';
+import WrappedBanner from './components/wrapped/WrappedBanner';
 import WhatIsSea from './components/WhatIsSea';
 import ProcessAbout from './components/ProcessAbout';
 import FoundersNote from './components/FoundersNote';
@@ -56,6 +57,7 @@ const HomePage = () => {
       <Navbar />
       <main>
         <SwissHero />
+        <WrappedBanner />
         <WhatIsSea />
         <ProcessAbout />
         <FoundersNote />

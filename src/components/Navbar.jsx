@@ -113,6 +113,12 @@ const Navbar = () => {
                             </a>
                         ))}
                         <a
+                            href="/wrapped/"
+                            style={{ border: '1px solid #CC0000', borderRadius: '999px', color: '#FFF', padding: '8px 14px', fontSize: '10px', fontWeight: '800', letterSpacing: '1px', whiteSpace: 'nowrap' }}
+                        >
+                            WRAPPED &apos;26
+                        </a>
+                        <a
                             href="#ventures"
                             onClick={e => scrollToSection(e, '#ventures')}
                             style={{
@@ -185,6 +191,12 @@ const Navbar = () => {
                             {link.label.toUpperCase()}
                         </a>
                     ))}
+                    <a
+                        href="/wrapped/"
+                        style={{ border: '2px solid #CC0000', borderRadius: '999px', color: '#FFF', padding: '10px 26px', fontSize: '20px', fontWeight: '800', letterSpacing: '2px' }}
+                    >
+                        WRAPPED &apos;26
+                    </a>
                     <a
                         href="#ventures"
                         onClick={e => scrollToSection(e, '#ventures')}

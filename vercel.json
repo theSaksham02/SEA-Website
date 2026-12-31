@@ -1,6 +1,9 @@
 {
+  "redirects": [
+    { "source": "/wrapped", "destination": "/wrapped/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!wrapped/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

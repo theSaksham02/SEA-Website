@@ -83,7 +83,7 @@ const SwissHero = () => {
         <>
             <div style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#CC0000', animation: 'pulse 2s infinite' }}></div>
             <span style={{ color: '#FFF', fontSize: isMobile ? '10px' : '12px', fontWeight: '700', letterSpacing: '1px' }}>
-                NEXT EVENT — {nextEvent ? nextEvent.nextEventLabel : 'TBA'}
+                {nextEvent ? `NEXT EVENT — ${nextEvent.nextEventLabel}` : 'NOW LIVE — SEA WRAPPED 2026'}
             </span>
         </>
     );
@@ -198,11 +198,14 @@ const SwissHero = () => {
                         {stripContent}
                     </button>
                 ) : (
-                    <div style={stripStyle}>{stripContent}</div>
+                    // /wrapped/ is a static page outside the React app, so this must be a plain link.
+                    <a href="/wrapped/" style={{ ...stripStyle, textDecoration: 'none' }}>
+                        {stripContent}
+                    </a>
                 )}
 
-                {/* Dots — on mobile they sit above the longer event strip so the two never collide */}
-                <div style={{ position: 'absolute', bottom: isMobile ? (nextEvent ? '68px' : '20px') : '30px', right: '20px', display: 'flex', gap: '8px', zIndex: 2 }}>
+                {/* Dots — on mobile they sit above the strip so the two never collide */}
+                <div style={{ position: 'absolute', bottom: isMobile ? '68px' : '30px', right: '20px', display: 'flex', gap: '8px', zIndex: 2 }}>
                     {slides.map((slide, i) => (
                         <div key={slide.key} style={{
                             width: activeIndex === i ? '20px' : '8px', height: '8px', borderRadius: '4px',
