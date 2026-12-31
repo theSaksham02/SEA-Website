@@ -1,5 +1,43 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { submitSponsorInquiry } from '../lib/supabase';
+import { COHORT, SESSIONS } from './blabs/blabsData';
+
+// Row 1: sponsors, investors and accelerators. Row 2: this year's B-Labs partners,
+// the organisations behind each session's speakers. `mono` marks white-only logos,
+// drawn in black so they show on the light background. A partner without a logo
+// shows its name as a text wordmark.
+const SPONSORS = [
+    { name: "Access Bridge Ventures", type: "VC Partner", logo: "/partners/Access Bridge Ventures.png" },
+    { name: "Plug and Play ME", type: "Accelerator", logo: "/partners/Plug play middle east.png" },
+    { name: "Salica Investments", type: "Investment", logo: "/partners/Salica Investment.png" },
+    { name: "SOSV", type: "VC Partner", logo: "/partners/SOSV.png" },
+    { name: "Lenovo", type: "Corporate", logo: "/partners/Lenovo.png" },
+    { name: "Plug and Play Africa", type: "Accelerator", logo: "/partners/Plug and Play Africa.png" },
+];
+
+const BLABS_PARTNERS = [
+    { name: "Samt Health", type: "B-Labs · Session 1", logo: "/partners/samt-health.svg" },
+    { name: "CreditPool", type: "B-Labs · Session 1", logo: "/partners/creditpool.png", mono: true },
+    { name: "Klui", type: "B-Labs · Session 2", logo: "/partners/hackathon/klui.png" },
+    { name: "ArcScale Labs", type: "B-Labs · Session 2", logo: "/partners/arcscale-labs.png", mono: true },
+    { name: "in5", type: "B-Labs · Session 4", logo: "/partners/in5.png" },
+    { name: "Asteria Space", type: "B-Labs · Session 5", logo: "/partners/asteria-space.png", mono: true },
+    { name: "MirZyme", type: "B-Labs · Session 5", logo: "/partners/mirzyme.png", mono: true },
+    { name: "British Asian Trust", type: "B-Labs · Session 5", logo: "/partners/british-asian-trust.svg", mono: true },
+    // No logo yet: the IPO releases it on request. Add logo: "/partners/uk-ipo.svg" once supplied.
+    { name: "UK Intellectual Property Office", type: "B-Labs · Session 6" },
+];
+
+const PARTNER_COUNT = SPONSORS.length + BLABS_PARTNERS.length;
+
+const STATS = [
+    { value: PARTNER_COUNT, label: 'Partners & sponsors' },
+    { value: SESSIONS.length, label: 'B-Labs sessions this year' },
+    { value: COHORT.startups, label: 'Startups in Cohort 3' },
+];
+
+// Seconds per logo: sets the scroll speed, so both rows move at the same pace.
+const SECONDS_PER_LOGO = 1.15;
 
 const Partners = () => {
     const [isVisible, setIsVisible] = useState(false);
@@ -14,14 +52,6 @@ const Partners = () => {
         return () => window.removeEventListener('resize', checkMobile);
     }, []);
 
-    const partners = [
-        { name: "Access Bridge Ventures", type: "VC Partner", logo: "/partners/Access Bridge Ventures.png" },
-        { name: "Plug and Play ME", type: "Accelerator", logo: "/partners/Plug play middle east.png" },
-        { name: "Salica Investments", type: "Investment", logo: "/partners/Salica Investment.png" },
-        { name: "SOSV", type: "VC Partner", logo: "/partners/SOSV.png" },
-        { name: "Lenovo", type: "Corporate", logo: "/partners/Lenovo.png" },
-        { name: "Plug and Play Africa", type: "Accelerator", logo: "/partners/Plug and Play Africa.png" },
-    ];
 
     useEffect(() => {
         const observer = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) setIsVisible(true); }, { threshold: 0.15 });
@@ -44,22 +74,28 @@ const Partners = () => {
                 </h1>
             </div>
 
-            {/* Auto-scrolling Marquee */}
-            <div className="marquee-container" style={{ position: 'relative', overflow: 'hidden', padding: '30px 0 40px' }}>
-                <div className="marquee-track" style={{
-                    display: 'flex',
-                    gap: isMobile ? '20px' : '30px',
-                    width: 'max-content'
-                }}>
-                    {/* First set */}
-                    {partners.map((partner, i) => (
-                        <PartnerCard key={`a-${i}`} partner={partner} isVisible={isVisible} isMobile={isMobile} />
-                    ))}
-                    {/* Duplicate for seamless loop */}
-                    {partners.map((partner, i) => (
-                        <PartnerCard key={`b-${i}`} partner={partner} isVisible={isVisible} isMobile={isMobile} />
-                    ))}
-                </div>
+            {/* Stats */}
+            <div className="sea-partners__stats" style={{
+                opacity: isVisible ? 1 : 0,
+                transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+                transition: 'all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s'
+            }}>
+                {STATS.map(stat => (
+                    <div className="sea-partners__stat" key={stat.label}>
+                        <strong>{stat.value}<span aria-hidden="true">.</span></strong>
+                        <small>{stat.label}</small>
+                    </div>
+                ))}
+            </div>
+
+            <p className="sea-partners__lead">
+                Backed by <span>{PARTNER_COUNT} partners</span> across venture, industry and B-Labs.
+            </p>
+
+            {/* Two logo rows scrolling in opposite directions */}
+            <div className="sea-partners__rows" style={{ opacity: isVisible ? 1 : 0, transition: 'opacity 0.8s ease 0.25s' }}>
+                <LogoRow partners={SPONSORS} label="Sponsors, investors and accelerators" />
+                <LogoRow partners={BLABS_PARTNERS} label="B-Labs partners" reverse />
             </div>
 
             {/* CTA Section */}
@@ -115,95 +151,126 @@ const Partners = () => {
 
             {showSponsorModal && <SponsorModal onClose={() => setShowSponsorModal(false)} isMobile={isMobile} />}
 
-            {/* CSS Animation - pause only on desktop hover, not on mobile touch */}
             <style>{`
-                .marquee-track {
-                    animation: marquee 12s linear infinite;
+                .sea-partners__stats {
+                    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+                    margin: 0 50px; border-top: 1px solid #E5E5E5; border-bottom: 1px solid #E5E5E5;
                 }
-                @media (max-width: 768px) {
-                    .marquee-track {
-                        animation-duration: 10s;
-                    }
+                .sea-partners__stat { padding: 28px 24px; text-align: center; }
+                .sea-partners__stat + .sea-partners__stat { border-left: 1px solid #E5E5E5; }
+                .sea-partners__stat strong {
+                    display: block; font-size: clamp(40px, 5vw, 64px); font-weight: 900;
+                    letter-spacing: -0.05em; line-height: 1; color: #000;
                 }
+                .sea-partners__stat strong span { color: #CC0000; }
+                .sea-partners__stat small {
+                    display: block; margin-top: 10px; font-size: 11px; font-weight: 800;
+                    letter-spacing: 2px; text-transform: uppercase; color: #777;
+                }
+                .sea-partners__lead {
+                    margin: 44px 50px 8px; text-align: center;
+                    font-size: clamp(18px, 2vw, 24px); font-weight: 800; letter-spacing: -0.02em; color: #000;
+                }
+                .sea-partners__lead span { color: #CC0000; }
+                .sea-partners__rows { display: grid; gap: 8px; padding: 24px 0 8px; }
+                .sea-partners__row {
+                    position: relative; overflow: hidden;
+                    -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+                    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+                }
+                .sea-partners__track {
+                    display: flex; width: max-content;
+                    animation: sea-partners-scroll var(--duration) linear infinite;
+                }
+                .sea-partners__row--reverse .sea-partners__track { animation-direction: reverse; }
                 @media (hover: hover) and (pointer: fine) {
-                    .marquee-container:hover .marquee-track {
-                        animation-play-state: paused;
-                    }
+                    .sea-partners__row:hover .sea-partners__track { animation-play-state: paused; }
                 }
-                @keyframes marquee {
-                    0% { transform: translateX(0); }
-                    100% { transform: translateX(-50%); }
+                .sea-partners__item {
+                    flex: 0 0 auto; width: 220px; padding: 18px 28px;
+                    display: flex; flex-direction: column; align-items: center; gap: 12px;
+                }
+                .sea-partners__logo { height: 56px; width: 100%; display: flex; align-items: center; justify-content: center; }
+                .sea-partners__logo img {
+                    max-width: 100%; max-height: 100%; object-fit: contain;
+                    mix-blend-mode: multiply; filter: grayscale(100%) opacity(0.65);
+                    transition: filter 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+                .sea-partners__logo img.is-mono { mix-blend-mode: normal; filter: brightness(0) opacity(0.55); }
+                .sea-partners__item:hover .sea-partners__logo img { filter: grayscale(0%) opacity(1); transform: scale(1.08); }
+                .sea-partners__item:hover .sea-partners__logo img.is-mono { filter: brightness(0) opacity(0.95); }
+                .sea-partners__wordmark {
+                    font-size: 15px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em;
+                    text-align: center; color: #777;
+                    transition: color 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+                }
+                .sea-partners__item:hover .sea-partners__wordmark { color: #111; transform: scale(1.05); }
+                .sea-partners__type {
+                    font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+                    color: #999; white-space: nowrap; transition: color 0.3s ease;
+                }
+                .sea-partners__item:hover .sea-partners__type { color: #CC0000; }
+                @keyframes sea-partners-scroll {
+                    from { transform: translateX(0); }
+                    to { transform: translateX(-50%); }
+                }
+                @media (max-width: 767px) {
+                    .sea-partners__stats { margin: 0 20px; }
+                    .sea-partners__stat { padding: 20px 6px; }
+                    .sea-partners__stat small { font-size: 9px; letter-spacing: 1px; }
+                    .sea-partners__lead { margin: 32px 20px 4px; }
+                    .sea-partners__item { width: 160px; padding: 14px 18px; }
+                    .sea-partners__logo { height: 44px; }
+                    .sea-partners__wordmark { font-size: 12.5px; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .sea-partners__track { animation: none; flex-wrap: wrap; justify-content: center; width: auto; }
+                    .sea-partners__track [aria-hidden="true"] { display: none; }
+                    .sea-partners__row { -webkit-mask-image: none; mask-image: none; }
                 }
             `}</style>
         </section>
     );
 };
 
-const PartnerCard = ({ partner, isVisible, isMobile }) => {
-    const [isHovered, setIsHovered] = useState(false);
+// Short lists are repeated so one pass is wide enough to fill large screens.
+const MIN_LOGOS_PER_PASS = 10;
 
+const LogoRow = ({ partners, label, reverse = false }) => {
+    const repeats = Math.ceil(MIN_LOGOS_PER_PASS / partners.length);
+    const pass = Array.from({ length: repeats }, () => partners).flat();
     return (
-        <div
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-            style={{
-                flex: '0 0 auto',
-                width: isMobile ? '180px' : '260px',
-                background: '#FFF',
-                border: isHovered ? '2px solid #CC0000' : '2px solid #EEE',
-                padding: isMobile ? '30px 20px' : '45px 35px',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                opacity: isVisible ? 1 : 0,
-                transform: isHovered ? 'translateY(-10px) scale(1.02)' : 'translateY(0) scale(1)',
-                transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
-                boxShadow: isHovered ? '0 25px 50px rgba(204, 0, 0, 0.15)' : '0 5px 20px rgba(0,0,0,0.05)',
-                cursor: 'default'
-            }}
-        >
-            <div style={{
-                height: isMobile ? '50px' : '70px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                marginBottom: '20px'
-            }}>
-                <img
-                    src={partner.logo}
-                    alt={partner.name}
-                    style={{
-                        maxWidth: '100%',
-                        maxHeight: '100%',
-                        objectFit: 'contain',
-                        filter: isHovered ? 'grayscale(0%) brightness(1)' : 'grayscale(100%) brightness(0.7)',
-                        transform: isHovered ? 'scale(1.15)' : 'scale(1)',
-                        transition: 'all 0.4s cubic-bezier(0.16, 1, 0.3, 1)'
-                    }}
-                />
-            </div>
-            <div style={{
-                fontSize: '10px',
-                color: isHovered ? '#CC0000' : '#999',
-                fontWeight: '700',
-                letterSpacing: '2px',
-                textAlign: 'center',
-                textTransform: 'uppercase',
-                transition: 'color 0.3s ease',
-                marginBottom: '8px'
-            }}>
-                {partner.type}
-            </div>
-            <h3 style={{
-                fontSize: isMobile ? '14px' : '16px',
-                fontWeight: '800',
-                textAlign: 'center',
-                color: '#000'
-            }}>
-                {partner.name}
-            </h3>
+    <div
+        className={`sea-partners__row${reverse ? ' sea-partners__row--reverse' : ''}`}
+        role="region"
+        aria-label={label}
+    >
+        <div className="sea-partners__track" style={{ '--duration': `${pass.length * SECONDS_PER_LOGO}s` }}>
+            {/* Each pass is drawn twice so the loop is seamless; only the first set of logos is read out. */}
+            {[0, 1].map(copy => pass.map((partner, i) => (
+                <div
+                    className="sea-partners__item"
+                    key={`${copy}-${i}`}
+                    aria-hidden={copy === 1 || i >= partners.length ? 'true' : undefined}
+                >
+                    <div className="sea-partners__logo">
+                        {partner.logo ? (
+                            <img
+                                src={partner.logo}
+                                alt={copy === 1 || i >= partners.length ? '' : partner.name}
+                                className={partner.mono ? 'is-mono' : undefined}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        ) : (
+                            <span className="sea-partners__wordmark">{partner.name}</span>
+                        )}
+                    </div>
+                    <span className="sea-partners__type">{partner.type}</span>
+                </div>
+            )))}
         </div>
+    </div>
     );
 };
 

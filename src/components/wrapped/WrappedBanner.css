@@ -1,0 +1,21 @@
+@font-face { font-family: 'WrappedBebas'; src: url('/wrapped/fonts/bebas-neue.woff2') format('woff2'); font-display: swap; }
+.wrapped-banner { position: relative; background: #c1161d; color: #f2e6d1; overflow: hidden; }
+.wrapped-banner__inner { max-width: 1200px; margin: 0 auto; padding: 64px 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.wrapped-banner h2 { font-family: 'WrappedBebas', sans-serif; font-size: clamp(56px, 9vw, 112px); line-height: .95; margin: 8px 0 16px; color: #f2e6d1; font-weight: 400; }
+.wrapped-banner__kicker { font-size: 12px; font-weight: 800; letter-spacing: 4px; }
+.wrapped-banner__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.wrapped-banner__actions a, .wrapped-banner__actions button { padding: 14px 28px; border-radius: 999px; font-size: 13px; font-weight: 800; letter-spacing: 1px; cursor: pointer; border: 2px solid #f2e6d1; }
+.wrapped-banner__cta { background: #f2e6d1; color: #14100f; }
+.wrapped-banner__actions button { background: transparent; color: #f2e6d1; }
+.wrapped-banner__photos { display: flex; justify-content: center; }
+.wrapped-banner__photos img { width: 38%; aspect-ratio: 4/5; object-fit: cover; border: 8px solid #f2e6d1; border-bottom-width: 28px; box-shadow: 0 18px 40px rgba(0,0,0,.35); margin: 0 -2%; animation: wrapped-float 5s ease-in-out infinite; }
+.wrapped-banner__photos img:nth-child(1) { rotate: -7deg; }
+.wrapped-banner__photos img:nth-child(2) { rotate: 5deg; animation-delay: .6s; }
+.wrapped-banner__photos img:nth-child(3) { rotate: -2deg; animation-delay: 1.2s; }
+.wrapped-banner__confetti { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.wrapped-banner__marquee { white-space: nowrap; background: #14100f; padding: 10px 0; font-family: 'WrappedBebas', sans-serif; font-size: 22px; letter-spacing: 2px; }
+.wrapped-banner__marquee span { display: inline-block; padding-right: 0; animation: wrapped-marquee 40s linear infinite; }
+@keyframes wrapped-float { 50% { translate: 0 -10px; } }
+@keyframes wrapped-marquee { to { transform: translateX(-50%); } }
+@media (max-width: 768px) { .wrapped-banner__inner { grid-template-columns: 1fr; padding: 48px 20px; } }
+@media (prefers-reduced-motion: reduce) { .wrapped-banner__photos img, .wrapped-banner__marquee span { animation: none; } }

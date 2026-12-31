@@ -1,6 +1,12 @@
 {
+  "redirects": [
+    { "source": "/wrapped", "destination": "/wrapped/", "permanent": false },
+    { "source": "/seawrapped", "destination": "/seawrapped/", "permanent": false }
+  ],
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/seawrapped/", "destination": "/wrapped/index.html" },
+    { "source": "/seawrapped/:path+", "destination": "/wrapped/:path+" },
+    { "source": "/((?!wrapped/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

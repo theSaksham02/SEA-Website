@@ -22,7 +22,10 @@ export const submitEventRegistration = async (data) => {
             name: data.name,
             email: data.email,
             student_id: data.studentId,
-            event_name: data.eventName
+            event_name: data.eventName,
+            university: data.university || null,
+            participation: data.participation || null,
+            track: data.track || null
         }]);
     if (error) throw error;
     return { success: true };
@@ -79,5 +82,24 @@ export const submitNewsletterSubscription = async (email) => {
         }
         throw error;
     }
+    return { success: true };
+};
+
+export const submitHackathonSignup = async (data) => {
+    const { error } = await supabase
+        .from('hackathon_signups')
+        .insert([{
+            name: data.name,
+            email: data.email,
+            phone_number: data.phoneNumber,
+            university: data.university,
+            team_size: Number(data.teamSize),
+            team_name: data.teamName,
+            team_participants: data.teamParticipants,
+            theme: data.theme
+        }]);
+
+    if (error) throw error;
+
     return { success: true };
 };
